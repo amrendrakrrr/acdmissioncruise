@@ -51,6 +51,7 @@ test("Every sitemap route renders and internal navigation resolves", async () =>
     for (const path of routes) {
       const result = await open(path);
       assert.equal(result?.status(), 200, path);
+      await page.locator("main h1").waitFor();
       assert.equal(await page.locator("main h1").count(), 1, path);
       const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
       assert.equal(new URL(canonical).href, new URL(path, "https://admissioncruise.com").href);
