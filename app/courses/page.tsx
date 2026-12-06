@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CourseCard, EmptyResults, PageIntro, Pagination } from "@/components/navigator/Content";
 import { courses } from "@/data/catalog";
 import { matchesText, paginate, param, type Query } from "@/lib/discovery";
@@ -25,7 +26,7 @@ export default async function Courses({ searchParams }: { searchParams: Promise<
           <label>Level <select name="level" defaultValue={filters.level}><option value="">All levels</option><option>Undergraduate</option><option>Postgraduate</option></select></label>
           <label>Sort by <select name="sort" defaultValue={filters.sort}><option value="">Featured</option><option value="name">Name A–Z</option></select></label>
         </div>
-        <div className="filter-actions"><button className="button">Apply filters</button><a className="text-link" href="/courses">Reset</a></div>
+        <div className="filter-actions"><button className="button">Apply filters</button><Link className="text-link" href="/courses">Reset</Link></div>
       </form>
       <div>
         <div className="results-head"><h2>Programme results</h2><p>{results.length} {results.length === 1 ? "programme" : "programmes"}</p></div>

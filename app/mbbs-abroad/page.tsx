@@ -9,7 +9,7 @@ export default function MedicineAbroad() {
     <div className="shell section-block detail-grid">
       <div className="detail-main">
         <section className="prose-card"><h2>Check the programme</h2><p>Verify the degree title, language of instruction, admission requirements, clinical placement sites and complete fee schedule directly with the institution.</p></section>
-        <section className="prose-card"><h2>Check registration rules</h2><p>Students planning to practise in India should check the National Medical Commission’s current foreign medical graduate rules for their circumstances before paying any fees.</p><ExternalLink source={{ label: "National Medical Commission rules and regulations", url: "https://www.nmc.org.in/rules-regulations/" }} /></section>
+        <section className="prose-card"><h2>Check registration rules</h2><p>Students planning to practise in India should check the National Medical Commission’s current foreign medical graduate rules for their circumstances before paying any fees.</p><ExternalLink source={{ label: "National Medical Commission rules and regulations", url: "https://nmc.org.in/page/rules-regulations-rules-regulations-nmc" }} /></section>
       </div>
       <aside className="detail-aside"><h2>Explore related guidance</h2><TextLink href="/courses/mbbs">MBBS programme guide</TextLink><TextLink href="/resources/study-abroad-budget">Study abroad budget</TextLink></aside>
     </div>

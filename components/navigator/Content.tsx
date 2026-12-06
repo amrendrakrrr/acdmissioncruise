@@ -34,11 +34,20 @@ export function SectionHeading({ label, title, description, action }: { label?: 
   </div>;
 }
 
+export function CampusPhoto({ asset, large = false }: { asset: NonNullable<University["image"]>; large?: boolean }) {
+  return <figure className={large ? undefined : "campus-figure"}>
+    <div className={large ? "detail-image" : "campus-cover"}>
+      <Image src={asset.src} alt={asset.alt} fill sizes={large ? "(max-width: 760px) 90vw, 740px" : "(max-width: 680px) 100vw, 380px"} />
+    </div>
+    <figcaption className="image-credit"><a href={asset.source}>{asset.credit}</a> · <a href={asset.license.url}>{asset.license.label}</a> · Resized or re-encoded</figcaption>
+  </figure>;
+}
+
 export function UniversityCard({ item, featured = false }: { item: University; featured?: boolean }) {
   return (
     <article className="university-card">
       {featured && (item.image ? (
-        <div className="campus-cover"><Image src={item.image.src} alt={item.image.alt} fill sizes="(max-width: 680px) 100vw, 380px" /></div>
+        <CampusPhoto asset={item.image} />
       ) : <div className="campus-cover campus-placeholder" aria-hidden="true"><Building2 size={49} /></div>)}
       <div className="university-body">
         <span className="tag">{item.type}</span>

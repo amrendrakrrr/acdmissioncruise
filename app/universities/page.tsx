@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { EmptyResults, PageIntro, Pagination, UniversityCard } from "@/components/navigator/Content";
 import { courses, hasPublishedFees, programmeName, universities } from "@/data/catalog";
 import { matchesText, paginate, param, type Query } from "@/lib/discovery";
@@ -40,7 +41,7 @@ export default async function Universities({ searchParams }: { searchParams: Pro
           <label>Fees <select name="fees" defaultValue={filters.fees}><option value="">Any listing</option><option value="published">Official fees available</option></select></label>
           <label>Sort by <select name="sort" defaultValue={filters.sort}><option value="">Featured</option><option value="name">Name A–Z</option><option value="location">City A–Z</option></select></label>
         </div>
-        <div className="filter-actions"><button className="button">Apply filters</button><a className="text-link" href="/universities">Reset</a></div>
+        <div className="filter-actions"><button className="button">Apply filters</button><Link className="text-link" href="/universities">Reset</Link></div>
       </form>
       <div>
         <div className="results-head"><h2>University results</h2><p>{results.length} {results.length === 1 ? "institution" : "institutions"}</p></div>

@@ -35,7 +35,7 @@ export function LeadForm({ available, course = "", source, context = "" }: { ava
   if (!available) return <p className="notice" role="status">Online enquiries are temporarily unavailable. Use the contact options on this page to reach a counsellor.</p>;
   if (state === "saved") return <div className="notice notice-success" role="status"><CheckCircle2 aria-hidden="true" size={21} /><strong>Enquiry received.</strong> The counselling team can use your contact details to follow up.</div>;
 
-  return <form className="lead-form" onSubmit={submit} aria-label="Counselling enquiry" aria-busy={state === "saving"}>
+  return <form className="lead-form" method="post" action="/api/leads" onSubmit={submit} aria-label="Counselling enquiry" aria-busy={state === "saving"}>
     <div className="form-fields">
       <label className="field">Full name <input name="name" autoComplete="name" required minLength={2} maxLength={100} /></label>
       <label className="field">Email <input name="email" type="email" autoComplete="email" required maxLength={254} /></label>

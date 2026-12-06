@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AdmissionCruise Global Navigator
 
-## Getting Started
+Next.js App Router, React and TypeScript power the public site. The same maintained catalogs in `data/catalog.ts` and `data/guides.ts` feed the directory, search and AI retrieval. Record an official source for each material claim. Leave uncertain facts out of the listing. Profile images under `public/campuses` are credited with their licences on cards and profile pages.
 
-First, run the development server:
+## Local development
 
-```bash
+Use Node 24 and the checked-in npm lockfile.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run lint
+npm run typecheck
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The public catalog works without integrations. A PostgreSQL database enables counselling submissions and persistent request limits. Use an isolated database for development and preview.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Server variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | PostgreSQL connection for the environment. |
+| `AC_PREVIEW_DB_ISOLATED` | Set to `1` on Preview once its `DATABASE_URL` points to an isolated database. A shared Preview and Production variable is unsafe for test writes. |
+| `OPENAI_API_KEY` | Credentials for the OpenAI Responses API. Keep in Vercel Preview variables for preview testing. |
+| `OPENAI_MODEL` | Optional model override. Default is `gpt-4.1-mini`. |
+| `AC_CHAT_REQUESTS_PER_HOUR`, `AC_CHAT_REQUESTS_PER_DAY` | Optional per-network and overall usage limits. Defaults are 14/hour and 150/day. |
+| `AC_RATE_LIMIT_SECRET` | Optional secret for hashing network identifiers. Defaults to the existing database secret. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Run `npx prisma migrate deploy` with the **isolated** database selected. For an existing database that already has the original `Lead` table and no migration history, first confirm its schema matches the baseline migration. Mark that baseline as applied with `npx prisma migrate resolve --applied 20261206000000_baseline_leads` and apply the remaining migration. Production migrations require separate release approval.
 
-## Learn More
+## Counselling operations
 
-To learn more about Next.js, take a look at the following resources:
+Use an authorised database session or Prisma Studio on a trusted localhost to review `Lead` records. Filter by status, date, source or programme. The schema retains the original `status`, `counsellor` and `notes` fields for follow-up. There is no public lead list. Apply the company’s retention process to student data and routinely delete expired `RequestQuota` rows using the indexed `expiresAt` field. Counselling form payloads and chat transcripts are excluded from application logs.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Functional checks
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Start the application with `npm run dev` or `npm run start`, then run `CHROMIUM_PATH=/path/to/chromium npm test`. If no executable override is given, use the Chromium version installed for Playwright. `BASE_URL` defaults to `http://127.0.0.1:3000`. For deployment protection, `PREVIEW_ENTRY_FILE` points to a private file containing an authorised preview entry URL. Keep it outside the repo.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Set `QA_DATABASE_URL` for the disposable loopback database used by a separate app instance to run the lead persistence suite. The test rejects a database or app host other than `127.0.0.1`. Set `LIVE_AI_TEST=1` only when an authorised test environment has an OpenAI key and you intend to run the three billable response checks. The static catalog, browser and service-unavailable checks otherwise run without a provider key.

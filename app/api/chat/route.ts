@@ -16,7 +16,7 @@ function limit(value: string | undefined, fallback: number, maximum: number) {
 
 export async function POST(request: Request) {
   try {
-    const payload = await readObject(request, 12000);
+    const payload = await readObject(request, 35000);
     if (!chatAvailable()) throw new RequestError(503, "The AI Counsellor is temporarily unavailable. You can still reach a human counsellor.");
     const language = field(payload, "language") || "auto";
     if (!languages.includes(language) || !Array.isArray(payload.turns) || payload.turns.length < 1 || payload.turns.length > 8) {

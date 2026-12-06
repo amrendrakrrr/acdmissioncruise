@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, BookOpen, Compass, Globe, GraduationCap, MapPin, MoveUpRight, School, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, CodeXml, Cog, Compass, Globe, GraduationCap, MapPin, MoveUpRight, Scale, School, Sparkles, Stethoscope } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { EnquiryBanner, SectionHeading, StructuredData, TextLink, UniversityCard } from "@/components/navigator/Content";
@@ -10,6 +10,7 @@ import { company, origin, pageMeta } from "@/lib/site";
 export const metadata = pageMeta("Find your next step in education", "Compare universities and courses, explore study abroad destinations and get personal admissions guidance.", "/");
 
 const featuredCourses = courses.slice(0, 6);
+const courseIcon = { mba: BriefcaseBusiness, btech: Cog, bba: BriefcaseBusiness, bca: CodeXml, llb: Scale, mbbs: Stethoscope };
 const featuredUniversities = [universities[0], universities[2], universities[1]];
 
 export default function Home() {
@@ -44,9 +45,12 @@ export default function Home() {
       <section className="shell section-block">
         <SectionHeading label="FIND YOUR PROGRAMME" title="What do you want to study?" description="Start with a subject you enjoy or a career you’d like to explore." action={{ href: "/courses", label: "All courses" }} />
         <div className="home-courses">
-          {featuredCourses.map((item) => <Link className="home-course" key={item.slug} href={`/courses/${item.slug}`}>
-            <span className="icon-tile"><GraduationCap size={22} aria-hidden="true" /></span><strong>{item.name}</strong><small>{item.category}</small><ArrowUpRight className="tile-arrow" size={17} aria-hidden="true" />
-          </Link>)}
+          {featuredCourses.map((item) => {
+            const Icon = courseIcon[item.slug as keyof typeof courseIcon] ?? GraduationCap;
+            return <Link className="home-course" key={item.slug} href={`/courses/${item.slug}`}>
+            <span className="icon-tile"><Icon size={22} aria-hidden="true" /></span><strong>{item.name}</strong><small>{item.category}</small><ArrowUpRight className="tile-arrow" size={17} aria-hidden="true" />
+          </Link>;
+          })}
         </div>
       </section>
       <section className="section-tint">

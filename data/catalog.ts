@@ -9,11 +9,12 @@ export type University = {
   country: string; type: string; summary: string; eligibility: string; apply: string;
   programmes: Programme[]; website: string; admissions: Source;
   fees?: Source; recognition?: Source; funding?: Source; outcomes?: Source;
-  image?: { src: string; alt: string; credit: string; source: string };
+  image?: { src: string; alt: string; credit: string; source: string; license: Source };
 };
 
 export const reviewedOn = "6 December 2026";
 const school = (label: string, url: string): Source => ({ label, url });
+const shareAlike = school("CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/");
 const ignouBca = school("IGNOU BCA programme and tuition", "https://www.ignou.ac.in/schools/programme/BCA_NEW");
 const ignouMca = school("IGNOU MCA programme and tuition", "https://www.ignou.ac.in/schools/programme/MCA_NEW");
 const ignouMba = school("IGNOU MBA programme and tuition", "https://www.ignou.ac.in/schools/programme/MBA");
@@ -43,8 +44,8 @@ export const universities: University[] = [
     website: "https://www.iitb.ac.in/",
     admissions: school("IIT Bombay undergraduate admissions", "https://acad.iitb.ac.in/admissions/bachelors"),
     fees: school("IIT Bombay fee circulars", "https://acad.iitb.ac.in/details-fees-payable"),
-    recognition: school("Institutes of Technology Act", "https://www.indiacode.nic.in/handle/123456789/1409"),
-    image: { src: "/campuses/iit-bombay.webp", alt: "Main building at IIT Bombay", credit: "Shishirdasika · CC BY-SA 4.0 · resized", source: "https://commons.wikimedia.org/wiki/File:Main_building_in_IIT_Bombay.jpg" },
+    recognition: school("Institutes of Technology Act", "https://www.indiacode.nic.in/indiacode/handle/123456789/1705?view_type=browse"),
+    image: { src: "/campuses/iit-bombay.webp", alt: "Main building at IIT Bombay", credit: "Shishirdasika", license: shareAlike, source: "https://commons.wikimedia.org/wiki/File:Main_building_in_IIT_Bombay.jpg" },
   },
   {
     slug: "university-of-delhi", name: "University of Delhi", short: "Delhi University", city: "New Delhi", region: "Delhi", country: "India", type: "Central university",
@@ -54,7 +55,8 @@ export const universities: University[] = [
     programmes: [{ course: "ba" }, { course: "bsc" }, { course: "bcom" }, { course: "llb", source: school("Campus Law Centre LLB", "https://clc1.du.ac.in/about-clc/") }],
     website: "https://www.du.ac.in/",
     admissions: school("University of Delhi admissions", "https://admission.uod.ac.in/"),
-    recognition: school("University of Delhi overview", "https://www.du.ac.in/index.php?page=about-du-2"),
+    recognition: school("University of Delhi overview", "https://du-payload.du.ac.in/about"),
+    image: { src: "/campuses/delhi.webp", alt: "Arts Faculty building at the University of Delhi", credit: "Seek1", source: "https://commons.wikimedia.org/wiki/File:Delhiuni.jpg", license: school("Public domain", "https://commons.wikimedia.org/wiki/File:Delhiuni.jpg#Licensing") },
   },
   {
     slug: "banaras-hindu-university", name: "Banaras Hindu University", short: "BHU", city: "Varanasi", region: "Uttar Pradesh", country: "India", type: "Central university",
@@ -65,14 +67,14 @@ export const universities: University[] = [
     website: "https://www.bhu.ac.in/",
     admissions: school("BHU admission notices and prospectuses", "https://admission.bhu.ac.in/en"),
     recognition: school("BHU institutional information", "https://admission.bhu.ac.in/en/faq"),
-    image: { src: "/campuses/bhu.webp", alt: "Main gate of Banaras Hindu University", credit: "Kuber Patel, Rosehub and User4edits · CC BY-SA 4.0 · converted to WebP", source: "https://commons.wikimedia.org/wiki/File:BHU_Main_Gate,_Banaras_Hindu_University_enhanced.jpg" },
+    image: { src: "/campuses/bhu.webp", alt: "Main gate of Banaras Hindu University", credit: "Kuber Patel, Rosehub and User4edits", license: shareAlike, source: "https://commons.wikimedia.org/wiki/File:BHU_Main_Gate,_Banaras_Hindu_University_enhanced.jpg" },
   },
   {
     slug: "ignou", name: "Indira Gandhi National Open University", short: "IGNOU", city: "New Delhi", region: "Delhi", country: "India", type: "Open university",
     summary: "IGNOU provides open and distance learning programmes in subjects including computing and management.",
     eligibility: "The distance BCA lists Class 12 or equivalent. Check the linked MBA and MCA pages for their separate degree and subject requirements.",
     apply: "Choose a programme and study mode, then use the application link on the official programme page.",
-    programmes: [{ course: "bca", name: "BCA · Open and distance learning", source: ignouBca, tuition: "₹8,300 per semester, excluding exam fees" }, { course: "mca", name: "MCA · Open and distance learning", source: ignouMca, tuition: "₹13,000 per semester, excluding applicable bridge courses" }, { course: "mba", name: "MBA · Open and distance learning", source: ignouMba }],
+    programmes: [{ course: "bca", name: "BCA · Open and distance learning", source: ignouBca, tuition: "₹8,300 per semester for domestic students, excluding exam fees" }, { course: "mca", name: "MCA · Open and distance learning", source: ignouMca, tuition: "₹13,000 per semester for domestic students, excluding applicable bridge courses" }, { course: "mba", name: "MBA · Open and distance learning", source: ignouMba, tuition: "₹66,000 for the full programme for domestic students, excluding exam fees" }],
     website: "https://www.ignou.ac.in/",
     admissions: school("IGNOU distance admissions", "https://ignouadmission.samarth.edu.in/"),
     recognition: school("IGNOU MBA recognition details", ignouMba.url),
@@ -123,7 +125,7 @@ export const universities: University[] = [
     website: "https://www.utoronto.ca/",
     admissions: school("U of T international applicants", "https://future.utoronto.ca/international-students"),
     fees: school("U of T Scarborough tuition and fees", "https://utsc.utoronto.ca/admissions/tuition-and-fees"),
-    funding: school("Lester B. Pearson International Scholarship", "https://future.utoronto.ca/pearson/about"),
+    funding: school("Lester B. Pearson International Scholarship", "https://future.utoronto.ca/pearson-scholarships"),
   },
   {
     slug: "university-of-melbourne", name: "University of Melbourne", short: "Melbourne", city: "Melbourne", region: "Victoria", country: "Australia", type: "Public university",

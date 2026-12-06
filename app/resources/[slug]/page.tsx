@@ -5,6 +5,7 @@ import { pageMeta } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 const resource = (slug: string) => resources.find((item) => item.slug === slug);
+export const dynamicParams = false;
 export const generateStaticParams = () => resources.map(({ slug }) => ({ slug }));
 export async function generateMetadata({ params }: Props) {
   const item = resource((await params).slug);

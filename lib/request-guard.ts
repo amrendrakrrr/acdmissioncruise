@@ -13,7 +13,11 @@ export function json(data: unknown, status = 200) {
 
 export async function readObject(request: Request, maxBytes: number): Promise<Record<string, unknown>> {
   const origin = request.headers.get("origin");
-  if (origin && origin !== new URL(request.url).origin) throw new RequestError(403, "Please submit from AdmissionCruise.");
+  const requestUrl = new URL(request.url);
+  const host = request.headers.get("host");
+  const scheme = request.headers.get("x-forwarded-proto") ?? requestUrl.protocol.slice(0, -1);
+  const browserOrigin = host && (scheme === "http" || scheme === "https") ? `${scheme}://${host}` : requestUrl.origin;
+  if (origin && origin !== browserOrigin) throw new RequestError(403, "Please submit from AdmissionCruise.");
   if (request.headers.get("sec-fetch-site") === "cross-site") throw new RequestError(403, "Cross-site requests are unavailable.");
   if (request.headers.get("content-type")?.split(";")[0]?.trim() !== "application/json") {
     throw new RequestError(415, "Send data as JSON.");

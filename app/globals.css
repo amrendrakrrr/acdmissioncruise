@@ -75,7 +75,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .hero-visual { position: relative; isolation: isolate; padding-bottom: 19px; }
 .hero-visual::before { content: ""; position: absolute; inset: 5% 0 0 10%; border: 1px solid #b0c0ee; background: #e9efff; border-radius: 24px; z-index: -1; }
 .hero-photo { position: relative; min-height: 275px; aspect-ratio: 1.19; margin: 0 12px 0 0; overflow: hidden; border-radius: 24px; background: #d8e1f2; box-shadow: var(--shadow); }
-.hero-photo img { object-fit: cover; object-position: 50% 34%; }
+.hero-photo img { object-fit: cover; object-position: 50% 19%; }
 .hero-feature { display: flex; align-items: center; gap: 10px; position: absolute; z-index: 1; bottom: 1px; left: 9px; background: #fff; padding: 8px 11px; border-radius: 12px; border: 1px solid var(--line); box-shadow: var(--shadow); }
 .hero-feature strong, .hero-feature small { display: block; line-height: 1.4; }
 .hero-feature small { color: var(--body); }
@@ -278,7 +278,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @media (min-width: 760px) {
   .hero-grid { grid-template-columns: 1.3fr 1fr; gap: 29px; }
   .hero-photo { aspect-ratio: .98; min-height: 360px; }
-  .hero-photo img { object-position: 50% 40%; }
+  .hero-photo img { object-position: 50% 19%; }
   .hero-break { display: initial; }
   .detail-grid { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); }
   .directory-layout { grid-template-columns: 222px minmax(0, 1fr); }
@@ -311,3 +311,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 button, a, summary, input, select { scroll-margin-block: 96px 72px; }
 .chat-human a { display: inline-flex; align-items: center; }
 .notice-success svg { display: inline-block; vertical-align: middle; margin-right: 5px; }
+
+.campus-figure .image-credit { padding: 0 12px; }
+.campus-figure .image-credit a:hover { color: var(--blue-active); }

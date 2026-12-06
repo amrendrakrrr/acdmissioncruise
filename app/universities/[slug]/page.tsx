@@ -1,12 +1,12 @@
 import { MapPin } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { EnquiryBanner, ExternalLink, PageIntro, StructuredData } from "@/components/navigator/Content";
+import { CampusPhoto, EnquiryBanner, ExternalLink, PageIntro, StructuredData } from "@/components/navigator/Content";
 import { programmeName, reviewedOn, universities, universityBySlug, type Source } from "@/data/catalog";
 import { origin, pageMeta } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
+export const dynamicParams = false;
 export const generateStaticParams = () => universities.map(({ slug }) => ({ slug }));
 export async function generateMetadata({ params }: Props) {
   const item = universityBySlug((await params).slug);
@@ -25,10 +25,7 @@ export default async function University({ params }: Props) {
     </PageIntro>
     <div className="shell section-block detail-grid">
       <div className="detail-main">
-        {item.image && <figure>
-          <div className="detail-image"><Image src={item.image.src} alt={item.image.alt} fill sizes="(max-width: 760px) 90vw, 740px" /></div>
-          <figcaption className="image-credit"><a href={item.image.source}>{item.image.alt}</a> · {item.image.credit.split(" · CC BY-SA 4.0")[0]} · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Resized or re-encoded</figcaption>
-        </figure>}
+        {item.image && <CampusPhoto asset={item.image} large />}
         <section className="prose-card">
           <h2>Programmes to explore</h2>
           <ul className="programme-list list-clean">{item.programmes.map((programme) => <li key={programme.course}>

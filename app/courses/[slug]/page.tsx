@@ -5,6 +5,7 @@ import { courseBySlug, courses, programmeName, universities } from "@/data/catal
 import { pageMeta } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
+export const dynamicParams = false;
 export const generateStaticParams = () => courses.map(({ slug }) => ({ slug }));
 export async function generateMetadata({ params }: Props) {
   const course = courseBySlug((await params).slug);
