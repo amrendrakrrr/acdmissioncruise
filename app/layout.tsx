@@ -1,27 +1,27 @@
+import type { Metadata } from "next";
 import "./globals.css";
-import TopBar from "@/components/layout/TopBar";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
+import { Footer } from "@/components/navigator/Footer";
+import { Header } from "@/components/navigator/Header";
+import { Chat } from "@/components/navigator/Chat";
+import { origin, preview } from "@/lib/site";
+import { chatAvailable, leadsAvailable } from "@/lib/integrations";
 
-export const metadata = {
-  title: "AdmissionCruise",
-  description: "Admission Guidance Platform",
+export const metadata: Metadata = {
+  metadataBase: new URL(origin),
+  title: { default: "AdmissionCruise | University and Course Discovery", template: "%s | AdmissionCruise" },
+  description: "Explore universities, find courses and scholarships, and get admissions guidance in India and abroad.",
+  robots: preview ? { index: false, follow: false } : undefined,
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <body>
-        <TopBar />
-        <Navbar />
-
-        <main>{children}</main>
-
+        <a href="#main-content" className="skip-link">Skip to content</a>
+        <Header />
+        <main id="main-content" tabIndex={-1}>{children}</main>
         <Footer />
+        <Chat available={chatAvailable()} leads={leadsAvailable()} />
       </body>
     </html>
   );
