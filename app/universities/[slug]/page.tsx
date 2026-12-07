@@ -16,7 +16,9 @@ export async function generateMetadata({ params }: Props) {
 export default async function University({ params }: Props) {
   const item = universityBySlug((await params).slug);
   if (!item) notFound();
-  const links: Source[] = [item.admissions, { label: "Official university website", url: item.website }];
+  const links: Source[] = [item.admissions];
+  if (item.website) links.push({ label: "Official institution website", url: item.website });
+  if (item.directory) links.push(item.directory);
   return <>
     <StructuredData data={{ "@context": "https://schema.org", "@type": "CollegeOrUniversity", name: item.name, url: item.website,
       mainEntityOfPage: `${origin}/universities/${item.slug}`, address: { "@type": "PostalAddress", addressLocality: item.city, addressRegion: item.region, addressCountry: item.country } }} />
@@ -38,6 +40,7 @@ export default async function University({ params }: Props) {
         <section className="prose-card"><h2>How to apply</h2><p>{item.apply}</p><ExternalLink source={item.admissions} /></section>
         <section className="prose-card"><h2>Fees and scholarships</h2><p>Confirm the current fee schedule for your programme, intake and applicant category before you apply.</p>
           {item.fees ? <ExternalLink source={item.fees} /> : !item.programmes.some((p) => p.tuition) && <p>A fee amount is unavailable in this listing. Check the linked admissions source.</p>}
+          {item.feeGuide && <div><ExternalLink source={item.feeGuide} /></div>}
           <div>{item.funding ? <ExternalLink source={item.funding} /> : <Link className="text-link" href="/scholarships">Browse scholarship sources</Link>}</div>
         </section>
         <section className="prose-card"><h2>Recognition and placements</h2>

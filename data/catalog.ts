@@ -7,8 +7,8 @@ export type Programme = { course: string; name?: string; source?: Source; tuitio
 export type University = {
   slug: string; name: string; short: string; city: string; region: string;
   country: string; type: string; summary: string; eligibility: string; apply: string;
-  programmes: Programme[]; website: string; admissions: Source;
-  fees?: Source; recognition?: Source; funding?: Source; outcomes?: Source;
+  programmes: Programme[]; website?: string; directory?: Source; admissions: Source;
+  fees?: Source; feeGuide?: Source; recognition?: Source; funding?: Source; outcomes?: Source;
   image?: { src: string; alt: string; credit: string; source: string; license: Source };
 };
 
@@ -41,10 +41,10 @@ export const universities: University[] = [
     eligibility: "For B.Tech., check the current JEE Advanced eligibility rules and JoSAA seat allocation requirements.",
     apply: "Qualify through the published entrance route, participate in JoSAA and complete IIT Bombay’s reporting steps if allocated a seat.",
     programmes: [{ course: "btech", source: school("IIT Bombay B.Tech admissions", "https://acad.iitb.ac.in/admissions/bachelors") }],
-    website: "https://www.iitb.ac.in/",
+    website: "https://acad.iitb.ac.in/",
     admissions: school("IIT Bombay undergraduate admissions", "https://acad.iitb.ac.in/admissions/bachelors"),
     fees: school("IIT Bombay fee circulars", "https://acad.iitb.ac.in/details-fees-payable"),
-    recognition: school("Institutes of Technology Act", "https://www.indiacode.nic.in/indiacode/handle/123456789/1705?view_type=browse"),
+    recognition: school("IIT Bombay institutional status", "https://www.ir.iitb.ac.in/welcome-iit-bombay"),
     image: { src: "/campuses/iit-bombay.webp", alt: "Main building at IIT Bombay", credit: "Shishirdasika", license: shareAlike, source: "https://commons.wikimedia.org/wiki/File:Main_building_in_IIT_Bombay.jpg" },
   },
   {
@@ -52,8 +52,8 @@ export const universities: University[] = [
     summary: "The University of Delhi offers degrees across its departments and affiliated colleges. Applicants should check requirements for the specific college and programme.",
     eligibility: "Read the current admission bulletin for the required Class 12 subjects and CUET papers. The three-year LLB has a separate postgraduate-entry route.",
     apply: "Check the current bulletin, complete the required entrance registration and follow DU’s seat allocation or faculty application process.",
-    programmes: [{ course: "ba" }, { course: "bsc" }, { course: "bcom" }, { course: "llb", source: school("Campus Law Centre LLB", "https://clc1.du.ac.in/about-clc/") }],
-    website: "https://www.du.ac.in/",
+    programmes: [{ course: "ba" }, { course: "bsc" }, { course: "bcom" }, { course: "llb", source: school("University of Delhi postgraduate admission bulletin", "https://admission.uod.ac.in/?Two-Year-PG-Admissions") }],
+    website: "https://du-payload.du.ac.in/",
     admissions: school("University of Delhi admissions", "https://admission.uod.ac.in/"),
     recognition: school("University of Delhi overview", "https://du-payload.du.ac.in/about"),
     image: { src: "/campuses/delhi.webp", alt: "Arts Faculty building at the University of Delhi", credit: "Seek1", source: "https://commons.wikimedia.org/wiki/File:Delhiuni.jpg", license: school("Public domain", "https://commons.wikimedia.org/wiki/File:Delhiuni.jpg#Licensing") },
@@ -102,8 +102,8 @@ export const universities: University[] = [
     summary: "AIIMS New Delhi provides undergraduate medical education and clinical training. See the official academic rules for its MBBS programme.",
     eligibility: "Check the applicable NEET-UG bulletin and Medical Counselling Committee requirements.",
     apply: "Complete NEET-UG and follow the Medical Counselling Committee process and institute reporting instructions if a seat is allotted.",
-    programmes: [{ course: "mbbs", source: school("AIIMS academic rules", "https://aiims.edu/aiims/academic/Academic%20Rules%20n%20Procedures-8-3-22.pdf#page=21") }],
-    website: "https://www.aiims.edu/",
+    programmes: [{ course: "mbbs", source: school("AIIMS New Delhi MBBS reporting instructions", "https://www.aiimsexams.ac.in/notification/6a798281f753e1515340be42") }],
+    website: "https://www.aiimsexams.ac.in/",
     admissions: school("Medical Counselling Committee UG counselling", "https://mcc.nic.in/ug-medical-counselling/"),
   },
   {
@@ -122,10 +122,10 @@ export const universities: University[] = [
     eligibility: "Check your secondary qualification, English requirements and the specific subject prerequisites for your campus and programme.",
     apply: "Use the international student admissions page to confirm deadlines, supporting documents and the application route.",
     programmes: [{ course: "ba", name: "Undergraduate arts programmes" }, { course: "bsc", name: "Undergraduate science programmes" }],
-    website: "https://www.utoronto.ca/",
-    admissions: school("U of T international applicants", "https://future.utoronto.ca/international-students"),
-    fees: school("U of T Scarborough tuition and fees", "https://utsc.utoronto.ca/admissions/tuition-and-fees"),
-    funding: school("Lester B. Pearson International Scholarship", "https://future.utoronto.ca/pearson-scholarships"),
+    directory: school("University of Toronto on Ontario Universities’ Info", "https://ouinfo.ca/universities/toronto-st-george/"),
+    admissions: school("University of Toronto application guide", "https://www.ouac.on.ca/guide/undergrad-toronto/"),
+    feeGuide: school("Ontario Universities’ Info cost planning and fee links", "https://ouinfo.ca/finance/tuition-and-fees/"),
+    funding: school("University of Toronto scholarships and financial aid on OUAC", "https://www.ouac.on.ca/guide/undergrad-toronto/#scholarships-bursaries-and-financial-aid"),
   },
   {
     slug: "university-of-melbourne", name: "University of Melbourne", short: "Melbourne", city: "Melbourne", region: "Victoria", country: "Australia", type: "Public university",
