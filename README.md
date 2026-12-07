@@ -14,11 +14,12 @@ npm run typecheck
 npm run build
 ```
 
-The public catalog works without integrations. A PostgreSQL database enables counselling submissions and persistent request limits. Use an isolated database for development and preview.
+The public catalog works without integrations. A PostgreSQL database enables counselling submissions and persistent request limits. Follow the [isolated Neon and Vercel preview guide](docs/preview-setup.md) for branch-specific setup.
 
 | Server variable | Purpose |
 | --- | --- |
-| `DATABASE_URL` | PostgreSQL connection for the environment. |
+| `DATABASE_URL` | Pooled PostgreSQL connection for the app. |
+| `DIRECT_DATABASE_URL` | Direct PostgreSQL connection used by the local Prisma CLI for migrations. The CLI falls back to `DATABASE_URL` for local development. |
 | `AC_PREVIEW_DB_ISOLATED` | Set to `1` on Preview once its `DATABASE_URL` points to an isolated database. A shared Preview and Production variable is unsafe for test writes. |
 | `OPENAI_API_KEY` | Credentials for the OpenAI Responses API. Keep in Vercel Preview variables for preview testing. |
 | `OPENAI_MODEL` | Optional model override. Default is `gpt-4.1-mini`. |
