@@ -12,7 +12,8 @@
     "postinstall": "prisma generate"
   },
   "dependencies": {
-    "@prisma/client": "^6.19.3",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
     "lucide-react": "^1.28.0",
     "next": "16.5.0",
     "react": "19.2.4",
@@ -24,11 +25,17 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "axe-core": "4.14.1",
+    "dotenv": "^17.4.2",
     "eslint": "^9",
     "eslint-config-next": "16.5.0",
     "playwright-core": "1.65.2",
-    "prisma": "^6.19.3",
+    "prisma": "7.10.1",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "effect": "3.22.6"
+    }
   }
 }

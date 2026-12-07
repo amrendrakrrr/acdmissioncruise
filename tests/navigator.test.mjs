@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { after, before, test } from "node:test";
 import { chromium } from "playwright-core";
 import axe from "axe-core";
+import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@prisma/client";
 
 const base = new URL(process.env.BASE_URL || "http://127.0.0.1:3000");
@@ -192,7 +193,7 @@ test("Consent, browser submission, persistence, concurrent deduplication and rat
   assert.match(dbUrl.pathname, /qa/i);
   assert.equal(base.hostname, "127.0.0.1");
 
-  const db = new PrismaClient({ datasourceUrl: qaDatabase });
+  const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: qaDatabase }) });
   const { page, context, open } = await workspace({ width: 900, height: 900 });
   const email = `navigator-qa-${randomUUID()}@example.invalid`;
   const phone = `000${String(Date.now()).slice(-9)}`;

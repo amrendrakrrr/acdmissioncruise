@@ -1,4 +1,4 @@
-import { prisma } from "@/lib/prisma";
+import { getPrisma } from "@/lib/prisma";
 import { attribution, educationLevels, preferredCourses } from "@/lib/lead-fields";
 import { leadsAvailable } from "@/lib/integrations";
 import { clientKey, errorResponse, field, json, readObject, RequestError, takeQuota } from "@/lib/request-guard";
@@ -31,7 +31,7 @@ export async function POST(request: Request) {
     if (!leadsAvailable()) throw new RequestError(503, "Online enquiries are temporarily unavailable. Contact us by phone or WhatsApp.");
     await takeQuota("leads", clientKey(request), 8, 900);
 
-    await prisma.$transaction(async (tx) => {
+    await getPrisma().$transaction(async (tx) => {
       const locks = [`email:${email}`, `phone:${phone}`].sort();
       for (const lock of locks) {
         await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${lock}, 0))`;

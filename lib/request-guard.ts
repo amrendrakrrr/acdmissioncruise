@@ -1,5 +1,5 @@
 import { createHmac } from "node:crypto";
-import { prisma } from "@/lib/prisma";
+import { getPrisma } from "@/lib/prisma";
 
 export class RequestError extends Error {
   constructor(public readonly status: number, message: string) {
@@ -63,7 +63,7 @@ export function clientKey(request: Request) {
 
 export async function takeQuota(scope: string, identifier: string, limit: number, windowSeconds: number) {
   const key = `${scope}:${identifier}`;
-  const [row] = await prisma.$queryRaw<{ hits: number }[]>`
+  const [row] = await getPrisma().$queryRaw<{ hits: number }[]>`
     INSERT INTO "RequestQuota" ("key", "hits", "expiresAt")
     VALUES (${key}, 1, now() + (${windowSeconds}::integer * interval '1 second'))
     ON CONFLICT ("key") DO UPDATE SET
