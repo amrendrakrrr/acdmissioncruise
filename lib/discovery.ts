@@ -1,4 +1,4 @@
-import { courses, programmeName, universities } from "@/data/catalog";
+import { courses, programmeName, universities, universityLocation } from "@/data/catalog";
 import { destinations, resources, scholarships } from "@/data/guides";
 
 export type Query = Record<string, string | string[] | undefined>;
@@ -10,11 +10,11 @@ export const param = (query: Query, key: string) => {
 export const resultTypes = ["University", "Course", "Location", "Destination", "Resource", "Scholarship"] as const;
 export type SearchItem = { title: string; kind: typeof resultTypes[number]; description: string; href: string; terms?: string };
 
-const locations = [...new Set(universities.flatMap(({ city, region }) => [city, region]))];
+const locations = [...new Set(universities.flatMap(({ city, region }) => [city, region]).filter(Boolean))];
 export const searchIndex: SearchItem[] = [
   ...universities.map((u): SearchItem => ({
-    title: u.name, kind: "University", description: `${u.city}, ${u.country}`, href: `/universities/${u.slug}`,
-    terms: `${u.short} ${u.region} ${u.type} ${u.programmes.map(programmeName).join(" ")}`,
+    title: u.name, kind: "University", description: universityLocation(u), href: `/universities/${u.slug}`,
+    terms: `${u.short} ${u.registry?.name ?? ""} ${u.registry?.address ?? ""} ${u.registry?.postalCode ?? ""} ${u.type} ${u.programmes.map(programmeName).join(" ")}`,
   })),
   ...courses.map((c): SearchItem => ({
     title: c.name, kind: "Course", description: c.title, href: `/courses/${c.slug}`, terms: `${c.category} ${c.description}`,

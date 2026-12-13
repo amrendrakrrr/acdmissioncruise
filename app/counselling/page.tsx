@@ -2,7 +2,7 @@ import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import { PageIntro, TextLink } from "@/components/navigator/Content";
 import { LeadForm } from "@/components/navigator/LeadForm";
 import { leadsAvailable } from "@/lib/integrations";
-import { attribution } from "@/lib/lead-fields";
+import { attribution } from "@/lib/lead-attribution";
 import { param, type Query } from "@/lib/discovery";
 import { company, pageMeta } from "@/lib/site";
 

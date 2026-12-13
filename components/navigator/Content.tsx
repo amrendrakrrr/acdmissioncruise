@@ -2,7 +2,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Building2, GraduationCap, MapPin }
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import type { Course, Source, University } from "@/data/catalog";
+import { universityLocation, type Course, type Source, type University } from "@/data/catalog";
 import { withQuery } from "@/lib/discovery";
 
 export function TextLink({ href, children }: { href: string; children: ReactNode }) {
@@ -52,7 +52,7 @@ export function UniversityCard({ item, featured = false }: { item: University; f
       <div className="university-body">
         <span className="tag">{item.type}</span>
         <h3><Link href={`/universities/${item.slug}`}>{item.name}</Link></h3>
-        <p className="location"><MapPin size={15} aria-hidden="true" /> {item.city}, {item.country === "India" ? item.region : item.country}</p>
+        <p className="location"><MapPin size={15} aria-hidden="true" /> {universityLocation(item)}</p>
         <p>{item.summary}</p>
         <TextLink href={`/universities/${item.slug}`}>View profile <span className="sr-only">for {item.name}</span></TextLink>
       </div>

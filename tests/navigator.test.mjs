@@ -10,6 +10,11 @@ import { PrismaClient } from "@prisma/client";
 const base = new URL(process.env.BASE_URL || "http://127.0.0.1:3000");
 const previewEntry = process.env.PREVIEW_ENTRY_FILE;
 const qaDatabase = process.env.QA_DATABASE_URL;
+const registry = JSON.parse(await readFile(new URL("../data/ugc-india.json", import.meta.url), "utf8"));
+const curatedUgcIds = new Set(["8", "9", "10", "23", "484"]);
+const newProfiles = registry.entries.filter(({ id }) => !curatedUgcIds.has(id));
+const registryPaths = new Set(newProfiles.map(({ slug }) => `/universities/${slug}`));
+const goa = newProfiles.find(({ name }) => name === "Goa University");
 let browser;
 
 async function workspace(viewport) {
@@ -40,16 +45,25 @@ after(async () => {
   await browser?.close();
 });
 
-test("Every sitemap route renders and internal navigation resolves", async () => {
+test("The sitemap includes every registry profile and representative routes render", async () => {
   const { page, context, open } = await workspace({ width: 1365, height: 900 });
   try {
     const response = await context.request.get(new URL("/sitemap.xml", base).href);
     assert.equal(response.status(), 200);
     const xml = await response.text();
     const routes = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname);
-    assert.equal(routes.length, 48);
+    const routeSet = new Set(routes);
+    assert.equal(routeSet.size, routes.length);
+    assert.equal(routes.length, 48 + registryPaths.size);
+    for (const profile of registryPaths) assert.ok(routeSet.has(profile), profile);
+    const sampleTypes = ["Central university", "State university", "Deemed-to-be university", "State private university"];
+    const representative = sampleTypes.map((type) => newProfiles.find((record) => record.type === type));
+    const testedRoutes = [
+      ...routes.filter((path) => !registryPaths.has(path)),
+      ...new Set([...representative, goa].map(({ slug }) => `/universities/${slug}`)),
+    ];
     const internal = new Set(["/search", "/universities?page=2", "/courses?page=2"]);
-    for (const path of routes) {
+    for (const path of testedRoutes) {
       const result = await open(path);
       assert.equal(result?.status(), 200, path);
       await page.locator("main h1").waitFor();
@@ -59,7 +73,7 @@ test("Every sitemap route renders and internal navigation resolves", async () =>
       assert.equal(await page.getByRole("navigation", { name: "Main navigation" }).count(), 1);
       for (const link of await page.locator("a[href]").evaluateAll((anchors) => anchors.map((anchor) => anchor.href))) {
         const url = new URL(link);
-        if (url.origin === base.origin && (!routes.includes(url.pathname) || url.search || url.hash)) {
+        if (url.origin === base.origin && (!routeSet.has(url.pathname) || url.search || url.hash)) {
           internal.add(url.pathname + url.search + url.hash);
         }
       }
@@ -95,7 +109,8 @@ test("Keyboard autocomplete, directory filters, pagination, search and FAQs", as
     await open("/universities");
     await page.getByRole("link", { name: "Next" }).click();
     await page.waitForURL("**/universities?page=2");
-    assert.match(await page.getByRole("navigation", { name: "Results pages" }).innerText(), /Page 2 of 2/);
+    const pages = Math.ceil((12 + newProfiles.length) / 12);
+    assert.match(await page.getByRole("navigation", { name: "Results pages" }).innerText(), new RegExp(`Page 2 of ${pages}`));
     const universityFilters = page.getByRole("form", { name: "University filters" });
     await universityFilters.getByLabel("Location").selectOption("Delhi");
     await universityFilters.getByRole("combobox", { name: /^Programme\b/ }).selectOption("bca");
@@ -104,6 +119,24 @@ test("Keyboard autocomplete, directory filters, pagination, search and FAQs", as
     assert.equal(await page.locator("main article").count(), 2);
     await page.getByRole("link", { name: "Reset", exact: true }).click();
     await page.waitForURL("**/universities");
+
+    await universityFilters.getByLabel("Location").selectOption("Goa");
+    await universityFilters.getByLabel("Institution type").selectOption(goa.type);
+    await universityFilters.getByRole("button", { name: "Apply filters" }).click();
+    await page.waitForURL((url) => url.searchParams.get("location") === "Goa");
+    await page.getByRole("link", { name: goa.name, exact: true }).click();
+    await page.waitForURL(`**/universities/${goa.slug}`);
+    assert.ok(await page.getByRole("heading", { name: "University details" }).isVisible());
+    assert.ok(await page.getByText(goa.address, { exact: true }).isVisible());
+    assert.ok(await page.getByText(goa.status, { exact: true }).isVisible());
+    assert.equal(await page.getByRole("link", { name: "UGC university directory" }).getAttribute("href"), registry.sourceUrl);
+
+    await open("/");
+    await search.fill(goa.name);
+    await page.getByRole("option").filter({ hasText: goa.name }).waitFor();
+    await search.press("ArrowDown");
+    await search.press("Enter");
+    await page.waitForURL(`**/universities/${goa.slug}`);
 
     await open("/courses");
     const courseFilters = page.getByRole("form", { name: "Course filters" });
@@ -131,7 +164,7 @@ test("Keyboard autocomplete, directory filters, pagination, search and FAQs", as
 });
 
 test("Responsive layout, mobile navigation, AI launcher, and accessibility", async () => {
-  const routes = ["/", "/universities", "/universities/iit-bombay", "/courses", "/courses/bca", "/study-abroad", "/study-abroad/germany", "/scholarships", "/resources", "/counselling", "/contact"];
+  const routes = ["/", "/universities", "/universities/iit-bombay", `/universities/${goa.slug}`, "/courses", "/courses/bca", "/study-abroad", "/study-abroad/germany", "/scholarships", "/resources", "/counselling", "/contact"];
   for (const width of [390, 768, 1440]) {
     const { page, context, open } = await workspace({ width, height: 900 });
     try {

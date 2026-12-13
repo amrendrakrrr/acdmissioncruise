@@ -2,6 +2,12 @@
 
 Next.js App Router, React and TypeScript power the public site. The same maintained catalogs in `data/catalog.ts` and `data/guides.ts` feed the directory, search and AI retrieval. Record an official source for each material claim. Leave uncertain facts out of the listing. Profile images under `public/campuses` are credited with their licences on cards and profile pages.
 
+## University registry
+
+The Indian university directory combines curated profiles with a checked-in [University Grants Commission snapshot](data/ugc-india.json). The snapshot covers all four university categories published in the UGC directory on its capture date. It records names, states or union territories, reported UGC status, and public institutional address, PIN code and website when available. Existing curated profiles retain their programme information and URLs. Programme fees and eligibility still require university sources. [UGC university directory](https://www.ugc.gov.in/universitydetails/university?type=MuOh4z0uqRaY2k8Ag10I0g==)
+
+Run `npm run import:ugc` to refresh the snapshot from UGC. The importer checks each category count against the UGC homepage, preserves slugs by record ID, and replaces the checked-in snapshot only after validation. Review the resulting diff on the development branch and run the browser tests before deployment.
+
 ## Local development
 
 Use Node 24 and the checked-in npm lockfile.

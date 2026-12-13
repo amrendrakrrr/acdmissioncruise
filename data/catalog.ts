@@ -1,15 +1,22 @@
+import { courses } from "./courses";
+import snapshot from "./ugc-india.json";
+
+export { courses };
+export type { Course } from "./courses";
+
 export type Source = { label: string; url: string };
-export type Course = {
-  slug: string; name: string; title: string; category: string; level: string;
-  duration: string; description: string; eligibility: string; careers: string[];
-};
 export type Programme = { course: string; name?: string; source?: Source; tuition?: string };
+export type UgcUniversityRecord = {
+  id: string; slug: string; name: string; region: string; type: string; status: string;
+  address?: string; postalCode?: string; website?: string;
+};
 export type University = {
   slug: string; name: string; short: string; city: string; region: string;
   country: string; type: string; summary: string; eligibility: string; apply: string;
   programmes: Programme[]; website?: string; directory?: Source; admissions: Source;
   fees?: Source; feeGuide?: Source; recognition?: Source; funding?: Source; outcomes?: Source;
   image?: { src: string; alt: string; credit: string; source: string; license: Source };
+  registry?: UgcUniversityRecord;
 };
 
 export const reviewedOn = "6 December 2026";
@@ -19,22 +26,7 @@ const ignouBca = school("IGNOU BCA programme and tuition", "https://www.ignou.ac
 const ignouMca = school("IGNOU MCA programme and tuition", "https://www.ignou.ac.in/schools/programme/MCA_NEW");
 const ignouMba = school("IGNOU MBA programme and tuition", "https://www.ignou.ac.in/schools/programme/MBA");
 
-export const courses: Course[] = [
-  { slug: "mba", name: "MBA", title: "Master of Business Administration", category: "Management", level: "Postgraduate", duration: "Often 2 years in India", description: "Study strategy, finance, marketing and operations through cases, projects and team decisions.", eligibility: "A recognised undergraduate degree is generally required. Check each school’s tests, marks and work-experience requirements.", careers: ["Business analysis", "Marketing", "Operations", "Consulting"] },
-  { slug: "btech", name: "B.Tech", title: "Bachelor of Technology", category: "Engineering", level: "Undergraduate", duration: "Typically 4 years", description: "Build engineering foundations and specialise in fields such as computing, mechanical systems or electronics.", eligibility: "Check Class 12 subject requirements and your institution’s entrance route. IIT admission typically involves JEE Advanced and JoSAA.", careers: ["Software engineering", "Product design", "Manufacturing", "Research"] },
-  { slug: "bba", name: "BBA", title: "Bachelor of Business Administration", category: "Management", level: "Undergraduate", duration: "Typically 3–4 years", description: "Explore how organisations operate through courses in accounting, marketing and people management.", eligibility: "Usually Class 12 or equivalent. Minimum marks and admission tests vary by institution.", careers: ["Sales", "Business operations", "Human resources", "Entrepreneurship"] },
-  { slug: "bca", name: "BCA", title: "Bachelor of Computer Applications", category: "Computing", level: "Undergraduate", duration: "Often 3 years", description: "Learn programming, databases and application development, and build a portfolio through practical coursework.", eligibility: "Usually Class 12 or equivalent. Some universities specify mathematics or computing subjects.", careers: ["Application development", "Quality assurance", "IT support", "Postgraduate computing study"] },
-  { slug: "llb", name: "LLB", title: "Bachelor of Laws", category: "Law", level: "Undergraduate", duration: "3 years after graduation", description: "Study legal reasoning, case analysis and Indian law. Integrated law programmes after Class 12 are typically five years.", eligibility: "For a three-year LLB, check bachelor’s degree and entrance requirements. Verify professional recognition for the specific programme.", careers: ["Legal research", "Compliance", "Advocacy subject to registration", "Public policy"] },
-  { slug: "mbbs", name: "MBBS", title: "Bachelor of Medicine and Bachelor of Surgery", category: "Medicine", level: "Undergraduate", duration: "Typically 5½ years including internship in India", description: "Study medical sciences and develop clinical skills through supervised practice and internship.", eligibility: "Check current NEET-UG eligibility, qualifying subjects and counselling rules for medical admission in India.", careers: ["Clinical practice subject to registration", "Medical research", "Public health", "Postgraduate specialisation"] },
-  { slug: "msc", name: "M.Sc.", title: "Master of Science", category: "Science", level: "Postgraduate", duration: "Often 2 years in India", description: "Deepen subject knowledge and learn research methods in a science or quantitative discipline.", eligibility: "A relevant undergraduate degree is usually required. Confirm prerequisite subjects and entrance criteria.", careers: ["Laboratory work", "Research", "Data analysis", "Doctoral study"] },
-  { slug: "ma", name: "MA", title: "Master of Arts", category: "Humanities", level: "Postgraduate", duration: "Often 2 years in India", description: "Develop advanced writing, research and analysis in fields such as literature, history or social sciences.", eligibility: "Check degree prerequisites and any entrance test for the subject you want to study.", careers: ["Policy research", "Publishing", "Communications", "Further study"] },
-  { slug: "bsc", name: "B.Sc.", title: "Bachelor of Science", category: "Science", level: "Undergraduate", duration: "Typically 3–4 years", description: "Study scientific principles with practical projects, laboratory work or quantitative analysis depending on your subject.", eligibility: "Class 12 or equivalent with the subjects stipulated by the programme.", careers: ["Laboratory and field work", "Data analysis", "Research support", "Postgraduate science"] },
-  { slug: "ba", name: "BA", title: "Bachelor of Arts", category: "Humanities", level: "Undergraduate", duration: "Typically 3–4 years", description: "Explore people, cultures and societies while developing analytical and communication skills.", eligibility: "Class 12 or equivalent. Check any institution-specific subject combinations and entrance requirements.", careers: ["Communications", "Research support", "Public services", "Postgraduate arts"] },
-  { slug: "bcom", name: "B.Com", title: "Bachelor of Commerce", category: "Management", level: "Undergraduate", duration: "Typically 3–4 years", description: "Understand accounting, economics and business practices through a broad commerce curriculum.", eligibility: "Class 12 or equivalent. Some programmes specify mathematics, accountancy or entrance-test combinations.", careers: ["Accounting support", "Financial services", "Business operations", "Professional qualifications"] },
-  { slug: "mca", name: "MCA", title: "Master of Computer Applications", category: "Computing", level: "Postgraduate", duration: "Often 2 years in India", description: "Develop advanced application development skills and study software systems and data management.", eligibility: "Check bachelor’s degree, mathematics and bridge-course requirements at each university.", careers: ["Software development", "Systems analysis", "Data engineering", "IT consulting"] },
-];
-
-export const universities: University[] = [
+const curatedUniversities: University[] = [
   {
     slug: "iit-bombay", name: "Indian Institute of Technology Bombay", short: "IIT Bombay", city: "Mumbai", region: "Maharashtra", country: "India", type: "Institute of National Importance",
     summary: "IIT Bombay offers undergraduate technology, science and design programmes from its campus in Powai.",
@@ -161,7 +153,50 @@ export const universities: University[] = [
   },
 ];
 
+export const ugcSource = school("UGC university directory", snapshot.sourceUrl);
+export const ugcSnapshotDate = new Intl.DateTimeFormat("en-IN", {
+  day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+}).format(new Date(snapshot.fetchedOn));
+export const ugcUniversityCount = snapshot.entries.length;
+
+const curatedUgcIds: Readonly<Record<string, string>> = {
+  "university-of-delhi": "8",
+  "jawaharlal-nehru-university": "9",
+  ignou: "10",
+  "banaras-hindu-university": "23",
+  ggsipu: "484",
+};
+const curatedUgcIdSet = new Set(Object.values(curatedUgcIds));
+const ugcById = new Map<string, UgcUniversityRecord>(snapshot.entries.map((entry) => [entry.id, entry]));
+
+export const universities: University[] = [
+  ...curatedUniversities.map((item) => {
+    const registry = ugcById.get(curatedUgcIds[item.slug]);
+    return registry ? { ...item, registry, recognition: item.recognition ?? ugcSource } : item;
+  }),
+  ...snapshot.entries.filter((entry) => !curatedUgcIdSet.has(entry.id)).map((registry) => ({
+    slug: registry.slug,
+    name: registry.name,
+    short: registry.name,
+    city: "",
+    region: registry.region,
+    country: "India",
+    type: registry.type,
+    summary: "Listed in the University Grants Commission’s public university directory.",
+    eligibility: "Check the university prospectus for programme requirements.",
+    apply: "Check the university’s admissions information for the current intake.",
+    programmes: [],
+    website: registry.website,
+    admissions: ugcSource,
+    recognition: ugcSource,
+    registry,
+  })),
+];
+
+const universitiesBySlug = new Map(universities.map((item) => [item.slug, item]));
+export const universityLocation = ({ city, region, country }: University) => [city, region, country].filter(Boolean).join(", ");
+
 export const courseBySlug = (slug: string) => courses.find((course) => course.slug === slug);
-export const universityBySlug = (slug: string) => universities.find((university) => university.slug === slug);
+export const universityBySlug = (slug: string) => universitiesBySlug.get(slug);
 export const programmeName = (programme: Programme) => programme.name ?? courseBySlug(programme.course)?.name ?? programme.course;
 export const hasPublishedFees = (university: University) => Boolean(university.fees || university.programmes.some((programme) => programme.tuition));

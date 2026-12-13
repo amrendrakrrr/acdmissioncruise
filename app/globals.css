@@ -314,3 +314,13 @@ button, a, summary, input, select { scroll-margin-block: 96px 72px; }
 
 .campus-figure .image-credit { padding: 0 12px; }
 .campus-figure .image-credit a:hover { color: var(--blue-active); }
+
+.registry-facts { display: grid; gap: .75rem 1rem; margin: 1rem 0 0; }
+.registry-facts dt { font-weight: 650; }
+.registry-facts dd { margin: .15rem 0 0; overflow-wrap: anywhere; }
+@media (min-width: 600px) {
+  .registry-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .registry-facts .registry-wide { grid-column: 1 / -1; }
+}
+
+.page-intro h1, .university-body h3, .result-list h3 { overflow-wrap: anywhere; }

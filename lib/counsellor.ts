@@ -1,4 +1,4 @@
-import { courses, programmeName, universities } from "@/data/catalog";
+import { courses, programmeName, universities, universityLocation } from "@/data/catalog";
 import { destinations, resources, scholarships } from "@/data/guides";
 import { normalize } from "@/lib/discovery";
 
@@ -8,7 +8,7 @@ type Knowledge = { id: string; title: string; href: string; text: string; keywor
 const knowledge: Knowledge[] = [
   ...universities.map((u) => ({
     id: `university:${u.slug}`, title: u.name, href: `/universities/${u.slug}`,
-    text: `${u.summary} ${u.city}, ${u.region}, ${u.country}. ${u.type}. Eligibility: ${u.eligibility} Application: ${u.apply} Programmes: ${u.programmes.map((p) => `${programmeName(p)}${p.tuition ? ` (${p.tuition})` : ""}`).join(", ")}. ${u.fees ? "Official fee schedule is linked from the profile." : ""} This is an independent listing.`,
+    text: `${u.summary} ${universityLocation(u)}. ${u.type}. Eligibility: ${u.eligibility} Application: ${u.apply} Programmes: ${u.programmes.map((p) => `${programmeName(p)}${p.tuition ? ` (${p.tuition})` : ""}`).join(", ")}. ${u.fees ? "Official fee schedule is linked from the profile." : ""} ${u.registry ? `UGC registry status: ${u.registry.status}.` : ""} This is an independent listing.`,
     keywords: `${u.short} ${u.city} ${u.region} ${u.country} ${u.programmes.map(programmeName).join(" ")} ${u.fees ? "fees tuition budget" : ""}`,
   })),
   ...courses.map((c) => ({

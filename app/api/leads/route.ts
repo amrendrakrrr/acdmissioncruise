@@ -1,5 +1,6 @@
 import { getPrisma } from "@/lib/prisma";
-import { attribution, educationLevels, preferredCourses } from "@/lib/lead-fields";
+import { attribution } from "@/lib/lead-attribution";
+import { educationLevels, preferredCourses } from "@/lib/lead-fields";
 import { leadsAvailable } from "@/lib/integrations";
 import { clientKey, errorResponse, field, json, readObject, RequestError, takeQuota } from "@/lib/request-guard";
 
