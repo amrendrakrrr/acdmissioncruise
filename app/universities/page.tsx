@@ -29,7 +29,7 @@ export default async function Universities({ searchParams }: { searchParams: Pro
   return <>
     <PageIntro label="UNIVERSITY DIRECTORY" title="Find a university that fits" description={`Search ${ugcUniversityCount.toLocaleString("en-IN")} UGC-listed universities in India alongside other Indian and international profiles. Filter by location, institution type or programme.`} />
     <div className="shell section-block directory-layout">
-      <form action="/universities" className="filter-panel" aria-label="University filters">
+      <form key={JSON.stringify(filters)} action="/universities" className="filter-panel" aria-label="University filters">
         <h2>Filter universities</h2>
         <div className="filter-fields">
           <label className="wide">Search <input type="search" name="q" defaultValue={filters.q} placeholder="Name or keyword" maxLength={140} /></label>

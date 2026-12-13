@@ -112,18 +112,20 @@ test("Keyboard autocomplete, directory filters, pagination, search and FAQs", as
     const pages = Math.ceil((12 + newProfiles.length) / 12);
     assert.match(await page.getByRole("navigation", { name: "Results pages" }).innerText(), new RegExp(`Page 2 of ${pages}`));
     const universityFilters = page.getByRole("form", { name: "University filters" });
-    await universityFilters.getByLabel("Location").selectOption("Delhi");
+    await universityFilters.getByRole("combobox", { name: /^Location\b/ }).selectOption("Delhi");
     await universityFilters.getByRole("combobox", { name: /^Programme\b/ }).selectOption("bca");
     await universityFilters.getByRole("button", { name: "Apply filters" }).click();
     await page.waitForURL((url) => url.searchParams.get("course") === "bca");
     assert.equal(await page.locator("main article").count(), 2);
     await page.getByRole("link", { name: "Reset", exact: true }).click();
     await page.waitForURL("**/universities");
+    await page.waitForFunction(() => document.querySelector("select[name=course]")?.value === "");
 
-    await universityFilters.getByLabel("Location").selectOption("Goa");
-    await universityFilters.getByLabel("Institution type").selectOption(goa.type);
+    await universityFilters.getByRole("combobox", { name: /^Location\b/ }).selectOption("Goa");
+    await universityFilters.getByRole("combobox", { name: /^Institution type\b/ }).selectOption(goa.type);
     await universityFilters.getByRole("button", { name: "Apply filters" }).click();
     await page.waitForURL((url) => url.searchParams.get("location") === "Goa");
+    assert.equal(new URL(page.url()).searchParams.get("course"), "");
     await page.getByRole("link", { name: goa.name, exact: true }).click();
     await page.waitForURL(`**/universities/${goa.slug}`);
     assert.ok(await page.getByRole("heading", { name: "University details" }).isVisible());
